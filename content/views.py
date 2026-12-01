@@ -45,6 +45,7 @@ def about(request):
         "core_values": site_data.CORE_VALUES,
         "differentiators": site_data.DIFFERENTIATORS,
         "process_steps": site_data.PROCESS_STEPS,
+        "team": site_data.TEAM,
         "services": Service.objects.all(),
     })
 

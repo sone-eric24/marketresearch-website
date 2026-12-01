@@ -139,3 +139,75 @@ TESTIMONIALS = [
         "role": "Marketing Manager, FMCG Company in West Africa",
     },
 ]
+
+# The team (about page). Photo files live in static/img/team/.
+# DRAFT BIOS: written to describe each role. Ask each person to check and
+# correct their own bio before it goes live.
+TEAM = [
+    {
+        "name": "Kiam Janvier",
+        "role": "Managing Director",
+        "photo": "img/team/kiam-janvier.jpg",
+        "bio": "Janvier leads the firm and sets the standard for every project we deliver, working "
+               "closely with clients from the first conversation so that each study answers the "
+               "decision they really need to make.",
+    },
+    {
+        "name": "Fangwa Emmanuel",
+        "role": "Research Director",
+        "photo": "img/team/fangwa-emmanuel.jpg",
+        "bio": "Emmanuel designs the research behind our work: the questions, the sample and the "
+               "methods. The result is findings backed by sound evidence you can rely on.",
+    },
+    {
+        "name": "Nalionge Ewoko",
+        "role": "Senior Market Research Analyst",
+        "photo": "img/team/nalionge-ewoko.jpg",
+        "bio": "Nalionge turns raw data into clear stories about markets, competitors and customers, "
+               "spotting the trends that matter and explaining what they mean for your business.",
+    },
+    {
+        "name": "Besong Nkep Ntoh",
+        "role": "Administrative & Finance Officer",
+        "photo": "img/team/besong-nkep-ntoh.jpg",
+        "bio": "Besong keeps the firm running smoothly, from contracts and budgets to project "
+               "logistics. Clients can count on clear paperwork, transparent costs and no surprises.",
+    },
+    {
+        "name": "Vukugah Samuel",
+        "role": "Data Analyst / Statistician",
+        "photo": "img/team/vukugah-samuel.jpg",
+        "bio": "Samuel checks, cleans and analyses the data from every study, turning thousands of "
+               "survey answers into numbers you can trust.",
+    },
+    {
+        "name": "Sorelle Nsamary",
+        "role": "Business Development & Partnership Manager",
+        "photo": "img/team/sorelle-nsamary.jpg",
+        "bio": "Often the first person new clients and partners meet, Sorelle listens to what you "
+               "need, shapes the right offer and builds lasting relationships with organisations in "
+               "Cameroon and abroad.",
+    },
+    {
+        "name": "Tane Duplex",
+        "role": "Qualitative Research Specialist",
+        "photo": "img/team/tane-duplex.jpg",
+        "bio": "Duplex runs our interviews and focus groups, bringing out the reasons behind people’s "
+               "choices: the insights that numbers alone cannot show.",
+    },
+    {
+        "name": "Yenesse Mirabel",
+        "role": "Project Manager / Client Services Lead",
+        "photo": "img/team/yenesse-mirabel.jpg",
+        "bio": "Mirabel keeps every project on time and on track. As your day-to-day contact, Mirabel "
+               "keeps you informed at each step, from kick-off to final report.",
+    },
+    {
+        "name": "Ngangue Claude",
+        "role": "Fieldwork & Data Collection Coordinator",
+        "photo": "img/team/ngangue-claude.jpg",
+        "bio": "Claude organises our teams on the ground, from recruiting and training interviewers to "
+               "supervising their work, so data is collected properly wherever the study takes us in "
+               "Cameroon.",
+    },
+]
