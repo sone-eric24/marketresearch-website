@@ -2,6 +2,7 @@ import logging
 
 from django.conf import settings
 from django.contrib import messages
+from django.core.cache import cache
 from django.core.mail import send_mail
 from django.core.paginator import Paginator
 from django.http import HttpResponse, HttpResponseGone
@@ -120,10 +121,34 @@ def privacy(request):
     return render(request, "content/privacy.html")
 
 
+# How many messages one visitor (one internet address) may send per hour.
+CONTACT_LIMIT_PER_HOUR = 5
+THANK_YOU = "Thank you, your message is on its way. We will get back to you soon."
+
+
+def visitor_ip(request):
+    """The visitor's internet address. Render puts it first in X-Forwarded-For."""
+    forwarded = request.META.get("HTTP_X_FORWARDED_FOR", "")
+    return forwarded.split(",")[0].strip() or request.META.get("REMOTE_ADDR", "")
+
+
 def contact(request):
     if request.method == "POST":
         form = ContactForm(request.POST)
-        if form.is_valid():
+        # Count the messages this visitor sent in the last hour.
+        key = f"contact-count:{visitor_ip(request)}"
+        sent = cache.get(key, 0)
+        if sent >= CONTACT_LIMIT_PER_HOUR:
+            form.is_valid()  # so the visitor's typed text stays in the form
+            form.add_error(None, "You have sent several messages already. "
+                                 "Please try again in an hour, or contact us by phone or WhatsApp.")
+        elif form.is_valid():
+            if form.is_spam:
+                # Pretend it worked, so robots don't learn to get around the checks.
+                logger.info("Blocked a spam contact message from %s", visitor_ip(request))
+                messages.success(request, THANK_YOU)
+                return redirect("contact")
+            cache.set(key, sent + 1, 60 * 60)
             msg = form.save()
             try:
                 send_mail(
@@ -135,7 +160,7 @@ def contact(request):
                 )
             except Exception:  # the message is saved in the admin anyway
                 logger.exception("Could not email contact message %s", msg.pk)
-            messages.success(request, "Thank you, your message is on its way. We will get back to you soon.")
+            messages.success(request, THANK_YOU)
             return redirect("contact")
     else:
         form = ContactForm()
