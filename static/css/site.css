@@ -341,3 +341,13 @@ a.more:hover { text-decoration: underline; }
 @media (min-width: 1040px) { .process li:not(:last-child)::after { top: 2.9rem; } }
 
 .cta { position: relative; isolation: isolate; background: linear-gradient(90deg, rgba(0, 55, 0, .94) 0%, rgba(0, 70, 0, .86) 50%, rgba(0, 70, 0, .62) 100%), var(--cta-photo, none) center 40% / cover no-repeat, var(--brand-dark); }
+
+/* Team (about page) */
+.team { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
+@media (min-width: 900px) { .team { grid-template-columns: repeat(3, 1fr); } }
+.team-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; display: flex; flex-direction: column; }
+.team-card img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; background: var(--bg-alt); }
+.team-body { padding: 1.2rem 1.3rem 1.4rem; }
+.team-body h3 { margin: 0 0 .2rem; }
+.team-role { color: var(--brand); font-weight: 600; font-size: .95rem; margin: 0 0 .7rem; }
+.team-body p:last-child { color: var(--muted); margin: 0; }

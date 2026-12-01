@@ -91,5 +91,27 @@
   </div>
 </section>
 
+<section class="section alt" id="team">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Our team</p>
+      <h2>The people behind the research</h2>
+      <p>Researchers, analysts and project professionals who know Cameroon and care about getting the evidence right.</p>
+    </div>
+    <ul class="team">
+      {% for person in team %}
+      <li class="team-card">
+        <img src="{% static person.photo %}" alt="Portrait of {{ person.name }}" width="480" height="600" loading="lazy" decoding="async">
+        <div class="team-body">
+          <h3>{{ person.name }}</h3>
+          <p class="team-role">{{ person.role }}</p>
+          <p>{{ person.bio }}</p>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
 {% include "content/_cta.html" %}
 {% endblock %}
