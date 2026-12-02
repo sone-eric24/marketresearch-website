@@ -167,10 +167,10 @@ TEAM = [
                "spotting the trends that matter and explaining what they mean for your business.",
     },
     {
-        "name": "Besong Nkep Ntoh",
+        "name": "Jean Crepin Noah Noah",
         "role": "Administrative & Finance Officer",
-        "photo": "img/team/besong-nkep-ntoh.jpg",
-        "bio": "Besong keeps the firm running smoothly, from contracts and budgets to project "
+        "photo": "img/team/jean-crepin-noah-noah.jpg",
+        "bio": "Jean Crepin keeps the firm running smoothly, from contracts and budgets to project "
                "logistics. Clients can count on clear paperwork, transparent costs and no surprises.",
     },
     {
