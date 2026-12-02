@@ -14,6 +14,8 @@ urlpatterns = [
     path("blog/category/<slug:category_slug>/", views.article_list, name="article_category"),
     path("blog/<slug:slug>/", views.article_detail, name="article_detail"),
     path("faq/", views.faq, name="faq"),
+    path("careers/", views.job_list, name="job_list"),
+    path("careers/<slug:slug>/", views.job_detail, name="job_detail"),
     path("contact/", views.contact, name="contact"),
     path("privacy/", views.privacy, name="privacy"),
 

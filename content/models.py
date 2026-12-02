@@ -173,3 +173,89 @@ class ContactMessage(models.Model):
 
     def __str__(self):
         return f"{self.name}: {self.subject}"
+
+
+class OpenJobManager(models.Manager):
+    """Jobs shown on the careers page: published, and the deadline has not passed."""
+
+    def get_queryset(self):
+        now = timezone.now()
+        return super().get_queryset().filter(is_published=True).filter(
+            models.Q(deadline__isnull=True) | models.Q(deadline__gt=now)
+        )
+
+
+class Job(models.Model):
+    """A job offer on the careers page (/careers/). Add new ones in the admin."""
+
+    title = models.CharField(max_length=200, help_text="For example: Enquêteurs recherchés.")
+    slug = models.SlugField(
+        max_length=200, unique=True,
+        help_text="The end of the page address. Filled in for you from the title.")
+    subtitle = models.CharField(
+        max_length=255, blank=True,
+        help_text="Optional short line under the title, for example: Field data collectors wanted.")
+    summary = models.TextField(
+        help_text="One or two sentences shown in the list of jobs and at the top of the job page.")
+    description = models.TextField(
+        blank=True,
+        help_text="Optional extra details (plain text). Leave an empty line between paragraphs.")
+    locations = models.CharField(
+        max_length=255, blank=True,
+        help_text="Cities, separated by commas. For example: Yaoundé, Douala, Bafoussam.")
+    apply_email = models.EmailField(
+        default="researchdirector@ws-marketresearch.com",
+        help_text="Where candidates send their application.")
+    apply_instructions = models.CharField(
+        max_length=255, blank=True,
+        default="Envoyez votre CV et vos attestations / diplômes à :",
+        help_text="What candidates should send, shown above the email address.")
+    email_subject = models.CharField(
+        max_length=200, blank=True,
+        help_text="Subject candidates must use. It is filled in for them when they click the email.")
+    deadline = models.DateTimeField(
+        null=True, blank=True,
+        help_text="Date and time (Cameroon time) when applications close. The job disappears "
+                  "from the careers page after this. Leave empty for no deadline.")
+    is_published = models.BooleanField(
+        default=True, help_text="Untick to hide the job without deleting it.")
+    created_at = models.DateTimeField(default=timezone.now)
+
+    objects = models.Manager()
+    open = OpenJobManager()
+
+    class Meta:
+        ordering = ["deadline", "-created_at"]
+
+    def __str__(self):
+        return self.title
+
+    def get_absolute_url(self):
+        return reverse("job_detail", args=[self.slug])
+
+    @property
+    def is_open(self):
+        return self.is_published and (self.deadline is None or self.deadline > timezone.now())
+
+    @property
+    def location_list(self):
+        return [c.strip() for c in self.locations.split(",") if c.strip()]
+
+
+class JobProfile(models.Model):
+    """One kind of candidate a job is looking for (for example Profil A, Profil B)."""
+
+    job = models.ForeignKey(Job, on_delete=models.CASCADE, related_name="profiles")
+    label = models.CharField(max_length=60, help_text="For example: Profil A.")
+    title = models.CharField(max_length=200, help_text="For example: Enquêteurs expérimentés.")
+    description = models.TextField(help_text="Who you are looking for (plain text).")
+    requirement = models.CharField(
+        max_length=200, blank=True,
+        help_text="Optional key requirement, shown with a tick. For example: Smartphone Android.")
+    order = models.PositiveIntegerField(default=0, help_text="Lower numbers appear first.")
+
+    class Meta:
+        ordering = ["order", "id"]
+
+    def __str__(self):
+        return f"{self.label}: {self.title}"

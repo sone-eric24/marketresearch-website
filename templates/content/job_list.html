@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Careers – {{ site.name }}{% endblock %}
+{% block description %}Job offers at {{ site.full_name }}: field data collectors, researchers and more, across Cameroon.{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div class="wrap narrow">
+    <p class="eyebrow">Careers · Recrutement</p>
+    <h1>Work with us</h1>
+    <p class="lead">We regularly recruit field data collectors and researchers across Cameroon. See our current openings below and apply by email.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap narrow">
+    {% for job in jobs %}
+    <article class="box job-card">
+      <span class="tag">We’re hiring</span>
+      <h2><a href="{{ job.get_absolute_url }}">{{ job.title }}</a></h2>
+      {% if job.subtitle %}<p class="job-subtitle">{{ job.subtitle }}</p>{% endif %}
+      <p>{{ job.summary }}</p>
+      {% if job.location_list %}
+      <ul class="job-cities" aria-label="Cities">
+        {% for city in job.location_list %}<li>{{ city }}</li>{% endfor %}
+      </ul>
+      {% endif %}
+      <div class="job-card-foot">
+        {% if job.deadline %}<p class="job-deadline">{% include "content/_icon.html" with name="clock" size="sm" %} Deadline: {{ job.deadline|date:"j F Y, H:i" }}</p>{% endif %}
+        <a class="btn btn-primary" href="{{ job.get_absolute_url }}">See the offer and apply</a>
+      </div>
+    </article>
+    {% empty %}
+    <div class="box">
+      <h2 class="h3">No open positions right now</h2>
+      <p>We don’t have any job offers at the moment. New ones are posted here, so please check back soon. You can also send a spontaneous application to <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% include "content/_cta.html" %}
+{% endblock %}

@@ -13,7 +13,7 @@ from django.views.decorators.http import require_GET
 
 from . import site_data
 from .forms import ContactForm
-from .models import FAQ, Article, CaseStudy, Category, Service
+from .models import FAQ, Article, CaseStudy, Category, Job, Service
 
 logger = logging.getLogger(__name__)
 
@@ -113,6 +113,21 @@ def article_detail(request, slug):
 @cached
 def faq(request):
     return render(request, "content/faq.html", {"faqs": FAQ.objects.all()})
+
+
+# The careers pages are not cached, so a job added in the admin shows at once
+# and disappears right when its deadline passes.
+@require_GET
+def job_list(request):
+    return render(request, "content/job_list.html", {
+        "jobs": Job.open.prefetch_related("profiles"),
+    })
+
+
+@require_GET
+def job_detail(request, slug):
+    job = get_object_or_404(Job.objects.prefetch_related("profiles"), slug=slug, is_published=True)
+    return render(request, "content/job_detail.html", {"job": job})
 
 
 @require_GET
