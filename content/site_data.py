@@ -160,7 +160,7 @@ TEAM = [
                "methods. The result is findings backed by sound evidence you can rely on.",
     },
     {
-        "name": "Nalionge Ewoko",
+        "name": "Nalionge Maxmillianus Ewoko",
         "role": "Senior Market Research Analyst",
         "photo": "img/team/nalionge-ewoko.jpg",
         "bio": "Nalionge turns raw data into clear stories about markets, competitors and customers, "
