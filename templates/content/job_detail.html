@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}{{ job.title }} – Careers – {{ site.name }}{% endblock %}
+{% block description %}{{ job.summary|truncatechars:155 }}{% endblock %}
+{% block og_title %}{{ job.title }}{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div class="wrap narrow">
+    <p class="eyebrow"><a href="{% url 'job_list' %}">Careers</a> · Recrutement</p>
+    <h1>{{ job.title }}</h1>
+    <div class="job-rule" aria-hidden="true"></div>
+    {% if job.subtitle %}<p class="job-subtitle">{{ job.subtitle }}</p>{% endif %}
+    <p class="lead">{{ job.summary }}</p>
+    {% if job.location_list %}
+    <ul class="job-cities" aria-label="Cities">
+      {% for city in job.location_list %}<li>{% include "content/_icon.html" with name="pin" size="sm" %}{{ city }}</li>{% endfor %}
+    </ul>
+    {% endif %}
+  </div>
+</section>
+<section class="section">
+  <div class="wrap narrow">
+    {% if not job.is_open %}
+    <p class="notice job-closed">Applications for this offer are closed. See our <a href="{% url 'job_list' %}">current openings</a>.</p>
+    {% endif %}
+
+    {% if job.description %}<div class="prose job-description">{{ job.description|linebreaks }}</div>{% endif %}
+
+    {% if job.profiles.all %}
+    <div class="job-profiles">
+      {% for p in job.profiles.all %}
+      <article class="job-profile{% if forloop.counter|divisibleby:2 %} job-profile-alt{% endif %}">
+        <p class="job-profile-label">{{ p.label }}</p>
+        <h2 class="h3">{{ p.title }}</h2>
+        <p>{{ p.description|linebreaksbr }}</p>
+        {% if p.requirement %}<p class="job-requirement">{% include "content/_icon.html" with name="check" size="sm" %}{{ p.requirement }}</p>{% endif %}
+      </article>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if job.is_open %}
+    <div class="job-apply">
+      {% if job.apply_instructions %}<p class="job-apply-intro">{{ job.apply_instructions }}</p>{% endif %}
+      <a class="job-apply-email" href="mailto:{{ job.apply_email }}{% if job.email_subject %}?subject={{ job.email_subject|urlencode:'' }}{% endif %}">{{ job.apply_email }}</a>
+      {% if job.deadline %}<p class="job-apply-deadline">Date limite / Deadline : {{ job.deadline|date:"j F Y, H\hi" }}</p>{% endif %}
+      {% if job.email_subject %}<p class="job-apply-subject">Objet / Subject : « {{ job.email_subject }} »</p>{% endif %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% include "content/_cta.html" %}
+{% endblock %}

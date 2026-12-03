@@ -64,3 +64,45 @@ class ContactSpamTests(TestCase):
         response = self.post()
         self.assertContains(response, "try again in an hour")
         self.assertEqual(ContactMessage.objects.count(), 5)
+
+
+class CareersTests(TestCase):
+    """The careers page shows open jobs only. The first job comes from a migration."""
+
+    def make_job(self, slug, **changes):
+        from datetime import timedelta
+
+        from django.utils import timezone
+
+        from .models import Job
+        data = {"title": slug, "slug": slug, "summary": "Test job",
+                "deadline": timezone.now() + timedelta(days=3)}
+        data.update(changes)
+        return Job.objects.create(**data)
+
+    def test_open_job_is_listed_with_apply_email(self):
+        job = self.make_job("open-job", email_subject="Enquêteur – Ville – Profil A ou B")
+        self.assertContains(self.client.get(reverse("job_list")), "open-job")
+        page = self.client.get(job.get_absolute_url())
+        self.assertContains(page, "mailto:researchdirector@ws-marketresearch.com?subject=")
+
+    def test_job_past_deadline_is_hidden(self):
+        from datetime import timedelta
+
+        from django.utils import timezone
+        job = self.make_job("old-job", deadline=timezone.now() - timedelta(minutes=1))
+        self.assertNotContains(self.client.get(reverse("job_list")), "old-job")
+        page = self.client.get(job.get_absolute_url())
+        self.assertContains(page, "Applications for this offer are closed")
+        self.assertNotContains(page, "mailto:researchdirector")
+
+    def test_unpublished_job_is_hidden(self):
+        job = self.make_job("draft-job", is_published=False)
+        self.assertNotContains(self.client.get(reverse("job_list")), "draft-job")
+        self.assertEqual(self.client.get(job.get_absolute_url()).status_code, 404)
+
+    def test_seeded_field_collector_job_exists(self):
+        from .models import Job
+        job = Job.objects.get(slug="enqueteurs-collecte-de-donnees-decembre-2026")
+        self.assertEqual(job.profiles.count(), 2)
+        self.assertEqual(job.apply_email, "researchdirector@ws-marketresearch.com")
