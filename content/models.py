@@ -135,9 +135,6 @@ class CaseStudy(models.Model):
     def __str__(self):
         return self.title
 
-    def get_absolute_url(self):
-        return reverse("casestudy_detail", args=[self.slug])
-
     @property
     def category_list(self):
         return [c.strip() for c in self.categories.split(",") if c.strip()]
