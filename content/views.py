@@ -30,7 +30,6 @@ def home(request):
     return render(request, "content/home.html", {
         "services": Service.objects.all(),
         "articles": Article.published.select_related("category")[:3],
-        "case_studies": CaseStudy.objects.all()[:3],
         "process_steps": site_data.PROCESS_STEPS,
         "audiences": site_data.AUDIENCES,
         "key_figures": site_data.KEY_FIGURES,
@@ -64,22 +63,6 @@ def service_detail(request, slug):
     return render(request, "content/service_detail.html", {
         "service": service,
         "other_services": Service.objects.exclude(pk=service.pk),
-    })
-
-
-@require_GET
-@cached
-def casestudy_list(request):
-    return render(request, "content/casestudy_list.html", {"case_studies": CaseStudy.objects.all()})
-
-
-@require_GET
-@cached
-def casestudy_detail(request, slug):
-    case = get_object_or_404(CaseStudy, slug=slug)
-    return render(request, "content/casestudy_detail.html", {
-        "case": case,
-        "other_cases": CaseStudy.objects.exclude(pk=case.pk)[:3],
     })
 
 
@@ -202,8 +185,8 @@ def legacy_service(request, slug):
 
 
 def legacy_casestudy(request, slug):
-    case = CaseStudy.objects.filter(slug=slug).first()
-    return redirect(case or "casestudy_list", permanent=True)
+    # Case study pages were removed: send old links to the services page
+    return redirect("service_list", permanent=True)
 
 
 def gone(request, *args, **kwargs):

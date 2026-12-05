@@ -37,7 +37,6 @@
         <a href="{% url 'home' %}"{% if path == '/' %} aria-current="page"{% endif %}>Home</a>
         <a href="{% url 'about' %}"{% if path == '/about/' %} aria-current="page"{% endif %}>About us</a>
         <a href="{% url 'service_list' %}"{% if '/services/' in path %} aria-current="page"{% endif %}>Services</a>
-        <a href="{% url 'casestudy_list' %}"{% if '/case-studies/' in path %} aria-current="page"{% endif %}>Case studies</a>
         <a href="{% url 'article_list' %}"{% if '/blog/' in path %} aria-current="page"{% endif %}>Insights</a>
         <a href="{% url 'faq' %}"{% if path == '/faq/' %} aria-current="page"{% endif %}>FAQ</a>
         <a href="{% url 'job_list' %}"{% if '/careers/' in path %} aria-current="page"{% endif %}>Careers</a>
@@ -48,7 +47,6 @@
       <a href="{% url 'home' %}"{% if path == '/' %} aria-current="page"{% endif %}>Home</a>
       <a href="{% url 'about' %}"{% if path == '/about/' %} aria-current="page"{% endif %}>About us</a>
       <a href="{% url 'service_list' %}"{% if '/services/' in path %} aria-current="page"{% endif %}>Services</a>
-      <a href="{% url 'casestudy_list' %}"{% if '/case-studies/' in path %} aria-current="page"{% endif %}>Case studies</a>
       <a href="{% url 'article_list' %}"{% if '/blog/' in path %} aria-current="page"{% endif %}>Insights</a>
       <a href="{% url 'faq' %}"{% if path == '/faq/' %} aria-current="page"{% endif %}>FAQ</a>
       <a href="{% url 'job_list' %}"{% if '/careers/' in path %} aria-current="page"{% endif %}>Careers</a>
@@ -74,7 +72,7 @@
       <ul class="plain">
         <li><a href="{% url 'about' %}">About us</a></li>
         <li><a href="{% url 'service_list' %}">Services</a></li>
-        <li><a href="{% url 'casestudy_list' %}">Case studies</a></li>
+        <li></li>
         <li><a href="{% url 'article_list' %}">Insights</a></li>
         <li><a href="{% url 'faq' %}">FAQ</a></li>
         <li><a href="{% url 'job_list' %}">Careers</a></li>

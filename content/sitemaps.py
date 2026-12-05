@@ -1,7 +1,7 @@
 from django.contrib.sitemaps import Sitemap
 from django.urls import reverse
 
-from .models import Article, CaseStudy, Service
+from .models import Article, Service
 
 
 class StaticSitemap(Sitemap):
@@ -9,7 +9,7 @@ class StaticSitemap(Sitemap):
     priority = 0.8
 
     def items(self):
-        return ["home", "about", "service_list", "casestudy_list", "article_list", "faq", "job_list", "contact"]
+        return ["home", "about", "service_list", "article_list", "faq", "job_list", "contact"]
 
     def location(self, item):
         return reverse(item)
@@ -32,16 +32,8 @@ class ServiceSitemap(Sitemap):
         return Service.objects.all()
 
 
-class CaseStudySitemap(Sitemap):
-    changefreq = "yearly"
-
-    def items(self):
-        return CaseStudy.objects.all()
-
-
 SITEMAPS = {
     "pages": StaticSitemap,
     "articles": ArticleSitemap,
     "services": ServiceSitemap,
-    "case-studies": CaseStudySitemap,
 }
