@@ -18,7 +18,6 @@ It is built to load quickly on slow mobile networks:
 | Home | `/` |
 | About | `/about/` |
 | Services (7) | `/services/` and `/services/<name>/` |
-| Case studies (6) | `/case-studies/` and `/case-studies/<name>/` |
 | Insights / blog (5 articles) | `/blog/` and `/blog/<name>/` |
 | FAQ (9 questions) | `/faq/` |
 | Contact form | `/contact/` |
@@ -130,7 +129,7 @@ Then click **Restart** in Setup Python App.
 
 ## Editing content
 
-Log in at `/manage-ws/`. You can add and edit articles, services, case studies and
+Log in at `/manage-ws/`. You can add and edit articles, services and
 FAQs, and read contact form messages. The text fields accept HTML (`<p>`, `<h2>`,
 `<ul><li>`, `<strong>`, `<a href="">`).
 
